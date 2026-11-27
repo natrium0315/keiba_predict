@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEIBA AI</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="/"><h1>KEIBA AI</h1></a>
+    </nav>
+    <nav>
+        <a href="/history">レース一覧</a>
+    </nav>
+</header>
+
+<main>
+    <section>
+        <form action="/search" method="POST">
+            <input type="text" name="race_id" placeholder="例：中山YYYYMMDD">
+            <button type="submit">検索</button>
+        </form>
+    </section>
+
+    <p class="note">
+        ※AIによる予測値であり、結果を保証するものではありません。
+    </p>
+</main>
+
+<footer>
+    KEIBA AI
+</footer>
+
+</body>
+</html>

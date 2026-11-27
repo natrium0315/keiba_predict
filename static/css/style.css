@@ -1,0 +1,95 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ddd;
+    color: #292820;
+}
+
+header {
+    background: #173d2b;
+    color: white;
+    padding: 25px 8%;
+}
+
+header h1 {
+    margin: 0;
+    font-family: serif;
+    font-size: 36px;
+    letter-spacing: 3px;
+}
+
+header p {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+nav {
+    margin-top: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 25px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.race-title {
+    background: white;
+    padding: 25px;
+    border-left: 6px solid #b18b43;
+    margin-bottom: 30px;
+}
+
+.race-title p {
+    color: #987633;
+    font-size: 12px;
+}
+
+section h2 {
+    border-bottom: 2px solid #173d2b;
+    padding-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #173d2b;
+    color: white;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+tbody tr:hover {
+    background: #f8f4e9;
+}
+
+.note {
+    color: #777;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+footer {
+    background: #173d2b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
