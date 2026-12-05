@@ -1,11 +1,3 @@
-<<<<<<< HEAD
-from flask import Flask
-app = Flask(__name__)
-
-@app.route("/")
-def index():
-    return "Hello World!"
-=======
 from flask import Flask, render_template, request, session
 import glob
 import os
@@ -17,11 +9,27 @@ def home():
     return render_template("home.html")
 
 
-@app.route("/search", methods=["POST"])
+@app.route("/search")
 def search():
-    race_id = request.form.get("race_id", "")
-    print(race_id)
-    return render_template("result.html")
+    return render_template("search.html")
+
+
+@app.route("/search", methods = ["POST"])
+def search2():
+    key = request.form.get("race_id")
+
+    files = glob.glob("result/result*.txt")
+    search_lists = []
+    
+    for file in files:
+        with open(file, "r", encoding="utf-8") as f:
+            race_id = os.path.basename(file)
+            if key in race_id:
+                search_lists.append({
+                    "race_id": os.path.basename(file).split(".")[1],
+                    "data": f.read()
+                })
+    return render_template("history.html", races = search_lists)
 
 
 @app.route("/result/<race_id>")
@@ -59,7 +67,6 @@ def history():
 
     return render_template("history.html", races = races)
 
->>>>>>> f67c01f (add html)
 
 if __name__ == "__main__":
     app.run(debug=True)
