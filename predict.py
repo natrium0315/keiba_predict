@@ -280,7 +280,9 @@ def predict():
 
     df["予測値"] = predict_val[:,1]
 
-    with open("result.txt", "w", encoding="utf-8")as f:
+    date = race_id_code_list[0][:10].replace(".", "")
+    file_path = f"result/result.{date}.txt"
+    with open(file_path, "w", encoding="utf-8")as f:
         for race_id in race_id_code_list:
             race_df = df[df["レース識別用コード"] == race_id]
 

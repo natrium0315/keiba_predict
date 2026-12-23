@@ -54,5 +54,12 @@ ver 0.2.0 	学習データを10年分に増加
 
 
 
+EX
+	web公開スタック
+	cloud flare quick
+	nginx
+	gunicorn
+	flask / jinja2
+	
 TODO
 	競馬場別モデルの作成
