@@ -68,5 +68,25 @@ def history():
     return render_template("history.html", races = races)
 
 
+@app.route("/arima")
+def arima():
+    path = f"result/arima.txt"
+    data_lists = []
+    data_buffer = []
+
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            data = line.split(":")
+            if data[0] == "レース" and data_buffer:
+                data_lists.append(data_buffer)
+                data_buffer = [data[1:]]
+            else:
+                data_buffer.append(data[1:])
+        if data_buffer:
+            data_lists.append(data_buffer)
+    ##dataを:で分割、レースtagで挟む
+
+    return render_template("result.html", data_lists = data_lists)
+
 if __name__ == "__main__":
     app.run(debug=True)

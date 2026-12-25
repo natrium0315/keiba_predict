@@ -4,10 +4,18 @@ import pickle
 import joblib
 import pandas as pd
 import numpy as np
+import shap
+import matplotlib.pyplot as plt
+import matplotlib.font_manager as fm
 from openpyxl import load_workbook
 from lightgbm import LGBMClassifier
 
+font_path = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+fm.fontManager.addfont(font_path)
+font_name = fm.FontProperties(fname=font_path).get_name()
+plt.rcParams['font.family'] = font_name
 
+MODEL = "lgbm.model"
 
 def pre_process_data(target_data_path):
     """
@@ -274,7 +282,7 @@ def predict():
 
     X = df.reindex(columns=train_columns, fill_value=0)
     
-    model = pickle.load(open("lgbm.model", "rb"))
+    model = pickle.load(open(MODEL, "rb"))
 
     predict_val = model.predict_proba(X.values) 
 
@@ -294,17 +302,35 @@ def predict():
                     f'予測:{r["馬番"]}:{r["馬名"]}:{r["予測値"]}\n'
                 )
 
+    explainer = shap.TreeExplainer(model)
+    shap_values = explainer.shap_values(X)
+
+    shap.summary_plot(shap_values, X, max_display=len(X.columns), show=False)
+
+    plt.savefig(
+        "shap_summary.png",
+        bbox_inches="tight",
+        dpi=150
+    )
+
+    plt.close()
 
 
 
+def main():
+    # 予測対象データ（TARGET）
+    target_data_path = "race.csv"
+    # モデル構築用データの作成（加工） 準備
+    export_csv_name = pre_process_data(target_data_path)
+    # 予測用データの作成（加工）
+    process_data(export_csv_name)
+    # 簡単な特徴量の作成
+    make_feature_value()
+    # 新規予測＆結果まとめ
+    predict()
+    
 
-# 予測対象データ（TARGET）
-target_data_path = "race.csv"
-# モデル構築用データの作成（加工） 準備
-export_csv_name = pre_process_data(target_data_path)
-# 予測用データの作成（加工）
-process_data(export_csv_name)
-# 簡単な特徴量の作成
-make_feature_value()
-# 新規予測＆結果まとめ
-predict()
+
+if __name__ == "__main__":
+    main()
+
